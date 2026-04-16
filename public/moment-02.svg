@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">Moment 02</title>
+  <desc id="desc">Illustration douce coucher de soleil pour galerie mariage</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f4c4a8"/>
+      <stop offset="100%" stop-color="#f7e6d6"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#9ab8b1"/>
+      <stop offset="100%" stop-color="#7da09d"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#sky)"/>
+  <circle cx="870" cy="210" r="86" fill="#f9d8b5" opacity="0.9"/>
+  <rect y="470" width="1200" height="330" fill="url(#sea)"/>
+  <path d="M0 470 C 170 440, 240 500, 380 470 C 520 440, 660 500, 820 472 C 980 442, 1060 506, 1200 470 L1200 520 L0 520 Z" fill="#b7d0cb" opacity="0.45"/>
+  <path d="M0 620 C 160 560, 290 690, 460 620 C 620 550, 740 705, 920 626 C 1030 578, 1130 660, 1200 640 L1200 800 L0 800 Z" fill="#6e8f8d" opacity="0.45"/>
+</svg>
