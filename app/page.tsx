@@ -140,17 +140,39 @@ export default function Home() {
               <div className="info-block">
                 <h3>Se garer</h3>
                 <p>
-                  L’accueil commence à <strong>15h30</strong>. Prévoyez d’arriver suffisamment tôt pour vous garer avant le
-                  début de la cérémonie à <strong>16h</strong>, pour ne rien manquer de ce moment.
+                  Un parking est à disposition des invités. L’accueil commence à <strong>15h30</strong> : prévoyez d’arriver
+                  suffisamment tôt pour vous garer avant le début de la cérémonie à <strong>16h</strong>, et ne rien manquer de
+                  ce moment.
                 </p>
-                <p>Si vous dormez à Saint-Jean-le-Thomas, laissez la voiture à l’hébergement : tout est accessible à pied.</p>
+                <p>
+                  Vous dormez à Saint-Jean-le-Thomas ? Laissez la voiture à votre hébergement : tout se fait à pied, et vous
+                  pourrez profiter de la soirée sans penser au retour.
+                </p>
               </div>
               <div className="info-block">
                 <h3>Venir</h3>
-                <p>
-                  En voiture, Saint-Jean-le-Thomas se trouve entre Granville et Avranches, à une vingtaine de minutes de chacune.
-                  En train, les gares les plus proches sont celles de Granville et d’Avranches.
-                </p>
+                <ul className="travel">
+                  <li>
+                    <strong>En voiture.</strong> Environ 3h30 depuis Paris (A13 puis A84), 1h depuis Rennes ou Caen par l’A84.
+                    Le village est à une vingtaine de minutes de Granville comme d’Avranches.
+                  </li>
+                  <li>
+                    <strong>En train.</strong> Des TGV directs relient Paris-Montparnasse à Granville en un peu plus de 3h. La
+                    gare d’Avranches est desservie par les TER régionaux. Comptez ensuite 20 minutes en voiture ou en taxi.
+                  </li>
+                  <li>
+                    <strong>En car.</strong> La ligne Nomad 308 (Granville – Mont-Saint-Michel) s’arrête à Saint-Jean-le-Thomas
+                    (arrêts « Jardin public » et « Relais St-Michel »). Horaires sur{" "}
+                    <a href="https://nomad.normandie.fr" target="_blank" rel="noreferrer">
+                      nomad.normandie.fr
+                    </a>
+                    .
+                  </li>
+                  <li>
+                    <strong>En avion.</strong> L’aéroport le plus proche est celui de Rennes, à environ 1h de route.
+                  </li>
+                </ul>
+                <p className="small">Pensez au covoiturage entre invités, surtout depuis la gare.</p>
               </div>
             </div>
           </div>

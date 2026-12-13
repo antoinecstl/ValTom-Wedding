@@ -622,6 +622,19 @@ h4 {
   background: var(--plum);
 }
 
+.travel {
+  list-style: none;
+  margin: 0 0 0.9rem;
+  padding: 0;
+  display: grid;
+  gap: 0.7rem;
+  color: var(--muted);
+}
+
+.travel a {
+  text-underline-offset: 3px;
+}
+
 .link-row {
   display: flex;
   flex-wrap: wrap;

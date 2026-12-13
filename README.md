@@ -14,24 +14,34 @@ programme, adresse, hébergements, liens (liste de mariage, albums photo).
 7. 05 · Liste de mariage & cagnotte
 8. 06 · Photos (album « avant » + album partagé du week-end)
 
-## À compléter
+## Albums photo
 
-- `links.photosBefore` et `links.photosWedding` dans `lib/content.ts` : liens Google Drive des albums.
-  Tant qu’ils sont vides, le site affiche « Lien disponible prochainement ».
+Renseigner `links.photosBefore` et `links.photosWedding` dans `lib/content.ts`.
+Tant qu’ils sont vides, le site affiche « Lien disponible prochainement ».
 
-## Formulaire de réponse
+- **Album « avant »** : un album partagé Google Photos (ou un dossier Google Drive) en lecture seule.
+  Les invités le consultent sans compte Google.
+- **Album du week-end** : un album partagé Google Photos avec « Collaborer » activé, pour que les invités
+  ajoutent leurs photos depuis leur téléphone (il leur faut un compte Google pour en ajouter).
 
-Les réponses sont enregistrées dans Supabase.
+## Formulaire de réponse → Google Sheet
 
-1. Créer un projet Supabase, puis exécuter `supabase/schema.sql` dans l’éditeur SQL.
-2. Définir les variables d’environnement (Vercel → Settings → Environment Variables) :
-   - `SUPABASE_URL` : URL du projet (`https://xxxx.supabase.co`)
-   - `SUPABASE_SERVICE_ROLE_KEY` : clé `service_role` (reste côté serveur)
-   - `ADMIN_KEY` : mot de passe de la page des réponses
-3. Consulter les réponses sur `/reponses` (totaux par moment, tableau, export CSV pour Excel).
+Les réponses arrivent directement dans un Google Sheet, une ligne par réponse.
+
+1. Créer un Google Sheet (par exemple « Réponses mariage »).
+2. Extensions → Apps Script : coller le contenu de `google-sheet/Code.gs` et remplacer `SECRET` par un mot de passe au hasard.
+3. Déployer → Nouveau déploiement → Application Web. Exécuter en tant que : **Moi**. Qui a accès : **Tout le monde**.
+   Autoriser l’accès quand Google le demande, puis copier l’URL qui se termine par `/exec`.
+4. Variables d’environnement de l’hébergeur (Vercel → Settings → Environment Variables) :
+   - `SHEET_WEBHOOK_URL` : l’URL `/exec`
+   - `SHEET_SECRET` : le même mot de passe que `SECRET`
+   - `ADMIN_KEY` : mot de passe de la page `/reponses` (facultatif, le Sheet suffit)
+5. Partager le Sheet avec les mariés, comme n’importe quel fichier Google.
+
+La page `/reponses` affiche les totaux par moment (cérémonie & cocktail / dîner / brunch) et un export CSV.
 
 Le formulaire est commun à tous les invités (un seul QR code) : chacun coche les moments
-auxquels il est invité (cérémonie & cocktail / dîner / brunch), puis indique allergies et régimes.
+auxquels il est invité, puis indique allergies et régimes.
 
 ## Développement
 

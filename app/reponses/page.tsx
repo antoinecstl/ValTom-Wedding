@@ -32,7 +32,7 @@ export default async function Responses({ searchParams }: { searchParams: Promis
     <main className="admin">
       <h1>Réponses des invités</h1>
       {!isStoreConfigured() ? (
-        <p className="form-error">Supabase n’est pas configuré : aucune réponse ne peut être enregistrée.</p>
+        <p className="form-error">Le Google Sheet n’est pas configuré : aucune réponse ne peut être enregistrée.</p>
       ) : null}
       <div className="admin-stats">
         <div><strong>{rows.length}</strong><span>réponses</span></div>

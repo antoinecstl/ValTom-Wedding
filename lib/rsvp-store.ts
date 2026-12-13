@@ -1,11 +1,11 @@
 import "server-only";
 
 /**
- * Stockage des réponses dans Supabase (table `rsvp`, voir supabase/schema.sql).
- * Variables d’environnement requises :
- *   SUPABASE_URL               ex. https://xxxx.supabase.co
- *   SUPABASE_SERVICE_ROLE_KEY  clé « service_role » (jamais exposée au navigateur)
- *   ADMIN_KEY                  mot de passe de la page /reponses
+ * Stockage des réponses dans un Google Sheet (voir google-sheet/Code.gs).
+ * Variables d’environnement :
+ *   SHEET_WEBHOOK_URL  URL de l’application Web Apps Script (…/exec)
+ *   SHEET_SECRET       même valeur que SECRET dans le script
+ *   ADMIN_KEY          mot de passe de la page /reponses
  */
 
 export type RsvpRow = {
@@ -26,13 +26,9 @@ export type RsvpRow = {
 };
 
 function config() {
-  const url = process.env.SUPABASE_URL;
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!url || !key) return null;
-  return {
-    endpoint: `${url.replace(/\/$/, "")}/rest/v1/rsvp`,
-    headers: { apikey: key, Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-  };
+  const url = process.env.SHEET_WEBHOOK_URL;
+  const secret = process.env.SHEET_SECRET;
+  return url && secret ? { url, secret } : null;
 }
 
 export function isStoreConfigured() {
@@ -43,26 +39,28 @@ export async function saveRsvp(row: RsvpRow) {
   const c = config();
   if (!c) {
     if (process.env.NODE_ENV !== "production") {
-      console.info("[rsvp] Supabase non configuré, réponse reçue :", row);
+      console.info("[rsvp] Google Sheet non configuré, réponse reçue :", row);
       return;
     }
     throw new Error("store-not-configured");
   }
-  const res = await fetch(c.endpoint, {
+  const res = await fetch(c.url, {
     method: "POST",
-    headers: { ...c.headers, Prefer: "return=minimal" },
-    body: JSON.stringify(row),
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify({ secret: c.secret, row }),
     cache: "no-store",
   });
-  if (!res.ok) throw new Error(`supabase ${res.status}: ${await res.text()}`);
+  const data = await res.json().catch(() => null);
+  if (!res.ok || !data?.ok) throw new Error(`sheet ${res.status}: ${JSON.stringify(data)}`);
 }
 
 export async function listRsvps(): Promise<RsvpRow[]> {
   const c = config();
   if (!c) return [];
-  const res = await fetch(`${c.endpoint}?select=*&order=created_at.desc`, { headers: c.headers, cache: "no-store" });
-  if (!res.ok) throw new Error(`supabase ${res.status}: ${await res.text()}`);
-  return res.json();
+  const res = await fetch(`${c.url}?secret=${encodeURIComponent(c.secret)}`, { cache: "no-store" });
+  const data = await res.json().catch(() => null);
+  if (!res.ok || !data?.ok) throw new Error(`sheet ${res.status}: ${JSON.stringify(data)}`);
+  return data.rows;
 }
 
 export function isAdmin(key: string | null | undefined) {
