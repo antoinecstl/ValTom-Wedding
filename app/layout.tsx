@@ -1,10 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Great_Vibes, Jost } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const serif = Cormorant_Garamond({ subsets: ["latin"], weight: ["400", "500", "600"], style: ["normal", "italic"], variable: "--font-serif" });
-const script = Great_Vibes({ subsets: ["latin"], weight: "400", variable: "--font-script" });
-const sans = Jost({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-sans" });
+// Polices intégrées au site (sous-ensemble latin de Google Fonts) : aucun téléchargement au moment du build.
+const serif = localFont({
+  src: [
+    { path: "./fonts/cormorant-garamond.woff2", weight: "300 700", style: "normal" },
+    { path: "./fonts/cormorant-garamond-italic.woff2", weight: "300 700", style: "italic" },
+  ],
+  variable: "--font-serif",
+  display: "swap",
+});
+const script = localFont({ src: "./fonts/great-vibes.woff2", weight: "400", variable: "--font-script", display: "swap" });
+const sans = localFont({ src: "./fonts/jost.woff2", weight: "100 900", variable: "--font-sans", display: "swap" });
 
 export const metadata: Metadata = {
   title: "Valentine & Thomas · 11 septembre 2027",
