@@ -140,9 +140,9 @@ export default function Home() {
               <div className="info-block">
                 <h3>Se garer</h3>
                 <p>
-                  Le château ne dispose pas de parking pour les invités : merci de vous garer sur les parkings publics du
-                  village, puis de rejoindre le château à pied. L’accueil commence à <strong>15h30</strong> : prévoyez un peu
-                  de marge pour trouver une place et arriver avant le début de la cérémonie à <strong>16h</strong>.
+                  Le château n’a pas de parking pour les invités : garez-vous sur les parkings du village et finissez le
+                  chemin à pied, en profitant de l’air marin. L’accueil commence à <strong>15h30</strong> : gardez un peu de
+                  marge pour être bien installés avant la cérémonie, à <strong>16h</strong>.
                 </p>
                 <p>
                   Vous dormez à Saint-Jean-le-Thomas ? Laissez la voiture à votre hébergement : tout se fait à pied, et vous
