@@ -52,7 +52,7 @@ export default function Home() {
         <section className="welcome">
           <div className="container welcome-grid">
             <div className="welcome-text">
-              <p className="script welcome-lead">Plus de cinq ans d’aventures déjà…</p>
+              <p className="script welcome-lead">Plus de sept ans d’aventures déjà…</p>
               <p>
                 … et nous voilà prêts à unir nos vies. Nous serions si heureux de partager ce moment avec vous, le temps d’un
                 week-end en baie du Mont-Saint-Michel.
@@ -186,7 +186,7 @@ export default function Home() {
           title="Hébergements à pied du château"
           intro={
             <p>
-              Près de 400 couchages se trouvent à moins de quinze minutes à pied, du gîte sur place au camping. Pensez à réserver tôt :
+              Plus de 380 couchages se trouvent à moins de quinze minutes à pied, des chambres d’hôtes au camping. Pensez à réserver tôt :
               septembre est encore une belle saison en baie.
             </p>
           }
