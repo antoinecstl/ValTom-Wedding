@@ -136,7 +136,6 @@ export const accommodations: Accommodation[] = [
   { type: "B&B / Hôtel", name: "À l’abri des vents", distance: 210, url: "https://www.alabridesvents.com", capacity: 5 },
 
   // Gîtes
-  { type: "Gîte", name: "Gîte du Château Les Hauts", distance: 0, url: "http://www.chateauleshauts.com/", capacity: 15, note: "Au cœur de la fête" },
   {
     type: "Gîte",
     name: "Baie du Mont-Saint-Michel",
