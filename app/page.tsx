@@ -3,6 +3,7 @@ import Accommodations from "@/components/Accommodations";
 import Chapter, { Sprig } from "@/components/Chapter";
 import Countdown from "@/components/Countdown";
 import Nav from "@/components/Nav";
+import Parkings from "@/components/Parkings";
 import RsvpForm from "@/components/RsvpForm";
 import { accommodations, accommodationsSource, links, programme, wedding } from "@/lib/content";
 
@@ -140,8 +141,8 @@ export default function Home() {
               <div className="info-block">
                 <h3>Se garer</h3>
                 <p>
-                  Le château n’a pas de parking pour les invités : garez-vous sur les parkings du village et finissez le
-                  chemin à pied, en profitant de l’air marin. L’accueil commence à <strong>15h30</strong> : gardez un peu de
+                  Le château n’a pas de parking pour les invités : garez-vous sur l’un des parkings du village (voir
+                  ci-dessous) et finissez le chemin à pied. L’accueil commence à <strong>15h30</strong> : gardez un peu de
                   marge pour être bien installés avant la cérémonie, à <strong>16h</strong>.
                 </p>
                 <p>
@@ -176,6 +177,7 @@ export default function Home() {
               </div>
             </div>
           </div>
+          <Parkings />
         </Chapter>
 
         {/* ——— 03 Hébergements ——— */}
