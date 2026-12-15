@@ -49,3 +49,10 @@ auxquels il est invité, puis indique allergies et régimes.
 npm install
 npm run dev
 ```
+
+## Carte des parkings
+
+La carte de la rubrique « Le lieu » est dessinée à partir d’OpenStreetMap (`lib/parking-map.ts`, généré).
+Les parkings eux-mêmes (nom, places, position GPS) sont dans `lib/content.ts`.
+Pour régénérer le fond de carte : télécharger `roads.json`, `nature.json` et `buildings.json` via l’API Overpass
+sur la zone du village, puis `python3 scripts/build-parking-map.py <dossier-des-json> lib/parking-map.ts`.

@@ -254,31 +254,36 @@ export const accommodationsSource =
 export type Parking = {
   name: string;
   hint: string;
-  /** Distance à pied jusqu’au château, en mètres */
+  /** Distance à pied jusqu’au château, en mètres (relevé de la mairie) */
   distance: number;
   /** Nombre de places, approximatif */
   spots: number;
-  /** Rue utilisée pour l’itinéraire Google Maps */
-  street: string;
+  /** Position GPS (OpenStreetMap) */
+  lat: number;
+  lon: number;
   recommended?: boolean;
 };
 
+export const chateauPosition = { lat: 48.73158, lon: -1.52021 };
+
 export const parkings: Parking[] = [
-  { name: "Belloir", hint: "près de l’épicerie", distance: 150, spots: 15, street: "Rue Gustave Belloir" },
-  { name: "Clémenceau", hint: "derrière l’arrêt de bus", distance: 250, spots: 10, street: "Allée Clémenceau" },
+  { name: "Belloir", hint: "près de l’épicerie", distance: 150, spots: 15, lat: 48.73063, lon: -1.52193 },
+  { name: "Clémenceau", hint: "derrière l’arrêt de bus", distance: 250, spots: 10, lat: 48.73, lon: -1.51871 },
   {
-    name: "Centre-bourg · La Bunelle",
-    hint: "terrain multisport, par le chemin des Grézeaux",
+    name: "Centre-bourg",
+    hint: "La Bunelle, terrain multisport",
     distance: 300,
     spots: 80,
-    street: "Chemin des Grézeaux",
+    lat: 48.72895,
+    lon: -1.523,
     recommended: true,
   },
-  { name: "La Cale", hint: "près de la plage", distance: 600, spots: 30, street: "La Cale" },
-  { name: "Dubosq", hint: "près de l’église", distance: 600, spots: 80, street: "Rue Yves Dubosq" },
-  { name: "Leclerc", hint: "près du cimetière, route d’Avranches", distance: 800, spots: 50, street: "Avenue Maréchal Leclerc" },
-  { name: "Pignochet", hint: "près du camping", distance: 900, spots: 150, street: "Place Pignochet" },
+  { name: "La Cale", hint: "près de la plage", distance: 600, spots: 30, lat: 48.73, lon: -1.52883 },
+  { name: "Dubosq", hint: "près de l’église", distance: 600, spots: 80, lat: 48.7303, lon: -1.51287 },
+  { name: "Leclerc", hint: "près du cimetière", distance: 800, spots: 50, lat: 48.72729, lon: -1.5135 },
+  { name: "Pignochet", hint: "près du camping", distance: 900, spots: 150, lat: 48.72332, lon: -1.52379 },
 ];
 
-export const mapsSearch = (query: string) =>
-  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${query}, 50530 Saint-Jean-le-Thomas`)}`;
+/** Itinéraire Google Maps vers une position GPS */
+export const directionsTo = (lat: number, lon: number) =>
+  `https://www.google.com/maps/dir/?api=1&destination=${lat},${lon}`;
