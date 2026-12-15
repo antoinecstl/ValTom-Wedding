@@ -1410,3 +1410,151 @@ h4 {
   }
 
 }
+
+/* ——— Parkings ——— */
+.parking {
+  margin-top: 4rem;
+}
+
+.parking-title {
+  font-size: 2rem;
+  text-align: center;
+  margin-bottom: 1.8rem;
+}
+
+.parking-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.4rem;
+  align-items: stretch;
+}
+
+.parking-best,
+.parking-list {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 2rem;
+}
+
+.parking-best {
+  border-color: rgba(121, 166, 74, 0.5);
+  background: linear-gradient(180deg, rgba(121, 166, 74, 0.08), var(--card) 55%);
+}
+
+.parking-badge {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #4c7128;
+}
+
+.parking-best h4 {
+  font-size: 1.7rem;
+  margin: 0.6rem 0 0.3rem;
+}
+
+.parking-meta {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 0.85rem;
+}
+
+.parking-steps {
+  margin: 1.2rem 0 1.5rem;
+  padding-left: 1.2rem;
+  display: grid;
+  gap: 0.6rem;
+  color: var(--muted);
+}
+
+.parking-list-head {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 0.6rem;
+}
+
+.parking-list ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.parking-list li + li {
+  border-top: 1px solid var(--line);
+}
+
+.parking-list a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.parking-list a:hover .parking-name {
+  color: var(--teal);
+}
+
+.parking-name {
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.parking-hint {
+  display: block;
+  font-size: 0.92rem;
+  font-style: italic;
+  color: var(--muted);
+}
+
+.parking-figures {
+  display: flex;
+  gap: 0.9rem;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 0.82rem;
+  color: var(--muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.parking-figures span:first-child {
+  min-width: 3.6rem;
+  text-align: right;
+}
+
+.parking-warning {
+  margin: 1.4rem auto 0;
+  max-width: 640px;
+  text-align: center;
+  padding: 0.8rem 1.2rem;
+  border-radius: 14px;
+  background: rgba(155, 47, 98, 0.07);
+  color: var(--plum);
+}
+
+.parking-warning strong {
+  color: var(--plum);
+}
+
+@media (max-width: 960px) {
+  .parking-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .parking {
+    margin-top: 3rem;
+  }
+
+  .parking-best,
+  .parking-list {
+    padding: 1.5rem 1.3rem;
+  }
+}

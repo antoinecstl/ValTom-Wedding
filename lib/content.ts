@@ -250,3 +250,35 @@ export const accommodations: Accommodation[] = [
 
 export const accommodationsSource =
   "https://www.saintjeanlethomas.com/Hebergements-a-Saint-Jean-le-Thomas-et-environs-immediats_a11.html";
+
+export type Parking = {
+  name: string;
+  hint: string;
+  /** Distance à pied jusqu’au château, en mètres */
+  distance: number;
+  /** Nombre de places, approximatif */
+  spots: number;
+  /** Rue utilisée pour l’itinéraire Google Maps */
+  street: string;
+  recommended?: boolean;
+};
+
+export const parkings: Parking[] = [
+  { name: "Belloir", hint: "près de l’épicerie", distance: 150, spots: 15, street: "Rue Gustave Belloir" },
+  { name: "Clémenceau", hint: "derrière l’arrêt de bus", distance: 250, spots: 10, street: "Allée Clémenceau" },
+  {
+    name: "Centre-bourg · La Bunelle",
+    hint: "terrain multisport, par le chemin des Grézeaux",
+    distance: 300,
+    spots: 80,
+    street: "Chemin des Grézeaux",
+    recommended: true,
+  },
+  { name: "La Cale", hint: "près de la plage", distance: 600, spots: 30, street: "La Cale" },
+  { name: "Dubosq", hint: "près de l’église", distance: 600, spots: 80, street: "Rue Yves Dubosq" },
+  { name: "Leclerc", hint: "près du cimetière, route d’Avranches", distance: 800, spots: 50, street: "Avenue Maréchal Leclerc" },
+  { name: "Pignochet", hint: "près du camping", distance: 900, spots: 150, street: "Place Pignochet" },
+];
+
+export const mapsSearch = (query: string) =>
+  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${query}, 50530 Saint-Jean-le-Thomas`)}`;
