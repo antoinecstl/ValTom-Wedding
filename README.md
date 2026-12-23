@@ -20,7 +20,7 @@ Les deux albums sont des dossiers Google Drive partagés par lien (`links` dans 
 
 - **Avant le mariage** : lecture seule, consultable sans compte Google.
 - **Photos du week-end** : ouvert à l’ajout (un compte Google est nécessaire pour déposer des photos).
-  Partager le dossier en « Éditeur » à toute personne disposant du lien, puis renseigner `photosWedding`.
+
   Toute personne qui a le lien peut aussi modifier le contenu : repasser le dossier en lecture seule après le mariage.
 
 ## Formulaire de réponse → Google Sheet
