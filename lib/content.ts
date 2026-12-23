@@ -25,9 +25,9 @@ export const links = {
   /** Liste de mariage + cagnotte en ligne */
   giftList: "https://www.ungrandjour.com/fr/mariage-valentine-thomas",
   /** Album « avant » : nos photos à nous, à consulter avant le mariage. Laisser vide tant que le lien n'existe pas. */
-  photosBefore: "",
+  photosBefore: "https://drive.google.com/drive/folders/1xRt814FupEGUhdG_GUeiD-L2N37CpbEl",
   /** Album partagé pour déposer vos photos du week-end. Laisser vide tant que le lien n'existe pas. */
-  photosWedding: "",
+  photosWedding: "https://drive.google.com/drive/folders/1ZovIhLy1L0EALdHmQhNCCqSw9tX_hSxR",
 };
 
 export type ProgrammeItem = {
