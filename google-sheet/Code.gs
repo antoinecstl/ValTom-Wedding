@@ -31,6 +31,11 @@ function json_(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
 }
 
+/** Force le texte brut : garde le 0 des téléphones et empêche une réponse d'être lue comme une formule. */
+function text_(v) {
+  return v ? "'" + v : "";
+}
+
 function doPost(e) {
   const body = JSON.parse(e.postData.contents);
   if (body.secret !== SECRET) return json_({ ok: false, error: "unauthorized" });
@@ -39,9 +44,9 @@ function doPost(e) {
   lock.waitLock(10000);
   try {
     sheet_().appendRow([
-      new Date(), r.name, r.email, r.phone, r.attending ? "Oui" : "Non",
+      new Date(), text_(r.name), text_(r.email), text_(r.phone), r.attending ? "Oui" : "Non",
       r.events.map((k) => EVENT_LABELS[k] || k).join(" + "), r.adults, r.children,
-      r.guest_names, r.allergies, r.diets.join(", "), r.diet_details, r.message,
+      text_(r.guest_names), text_(r.allergies), r.diets.join(", "), text_(r.diet_details), text_(r.message),
     ]);
   } finally {
     lock.releaseLock();

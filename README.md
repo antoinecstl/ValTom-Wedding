@@ -16,13 +16,12 @@ programme, adresse, hébergements, liens (liste de mariage, albums photo).
 
 ## Albums photo
 
-Renseigner `links.photosBefore` et `links.photosWedding` dans `lib/content.ts`.
-Tant qu’ils sont vides, le site affiche « Lien disponible prochainement ».
+Les deux albums sont des dossiers Google Drive partagés par lien (`links` dans `lib/content.ts`) :
 
-- **Album « avant »** : un album partagé Google Photos (ou un dossier Google Drive) en lecture seule.
-  Les invités le consultent sans compte Google.
-- **Album du week-end** : un album partagé Google Photos avec « Collaborer » activé, pour que les invités
-  ajoutent leurs photos depuis leur téléphone (il leur faut un compte Google pour en ajouter).
+- **Avant le mariage** : lecture seule, consultable sans compte Google.
+- **Photos du week-end** : ouvert à l’ajout (un compte Google est nécessaire pour déposer des photos).
+
+  Toute personne qui a le lien peut aussi modifier le contenu : repasser le dossier en lecture seule après le mariage.
 
 ## Formulaire de réponse → Google Sheet
 
