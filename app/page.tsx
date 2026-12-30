@@ -46,6 +46,9 @@ export default function Home() {
             <a className="button button-ghost" href="#programme">
               Découvrir le week-end
             </a>
+            <a className="button button-ghost" href={links.giftList} target="_blank" rel="noreferrer">
+              Participer à la cagnotte ↗
+            </a>
           </div>
         </section>
 
